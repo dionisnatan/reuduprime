@@ -132,10 +132,24 @@ h1, h2, h3, h4 {
 }
 
 /* 6. Custom Video Styling */
+.e-hosted-video {
+    cursor: pointer;
+    position: relative;
+}
+
+.elementor-custom-embed-image-overlay {
+    transition: var(--transition);
+}
+
+.e-hosted-video:hover .elementor-custom-embed-image-overlay {
+    filter: brightness(0.8);
+}
+
 .e-hosted-video video {
     border-radius: 20px;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     border: 2px solid var(--glass-border);
+    width: 100%;
 }
 
 /* 7. Footer Refinement */

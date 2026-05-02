@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollReveal();
     initButtonEffects();
     initVideoOptimizer();
+    initVideoOverlayHandlers();
     updateCheckoutLinks();
 });
 
@@ -28,11 +29,9 @@ function initScrollReveal() {
         });
     };
 
-    // Add initial classes
     revealElements.forEach(el => el.classList.add('reveal'));
-    
     window.addEventListener('scroll', revealOnScroll);
-    revealOnScroll(); // Initial check
+    revealOnScroll();
 }
 
 /**
@@ -40,16 +39,43 @@ function initScrollReveal() {
  */
 function initButtonEffects() {
     const buttons = document.querySelectorAll('.elementor-button');
-    
     buttons.forEach(btn => {
         btn.addEventListener('mousemove', (e) => {
             const rect = btn.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
-            
             btn.style.setProperty('--x', `${x}px`);
             btn.style.setProperty('--y', `${y}px`);
         });
+    });
+}
+
+/**
+ * Handle Video Overlays and Conflicts
+ */
+function initVideoOverlayHandlers() {
+    const videoWidgets = document.querySelectorAll('.elementor-widget-video');
+    
+    videoWidgets.forEach(widget => {
+        const overlay = widget.querySelector('.elementor-custom-embed-image-overlay');
+        const video = widget.querySelector('video');
+        const playButton = widget.querySelector('.elementor-custom-embed-play');
+
+        const playVideo = () => {
+            if (overlay) overlay.style.display = 'none';
+            if (playButton) playButton.style.display = 'none';
+            if (video) {
+                video.play().catch(err => console.log('Autoplay blocked:', err));
+                video.controls = true;
+            }
+        };
+
+        if (overlay) {
+            overlay.addEventListener('click', playVideo);
+        }
+        if (playButton) {
+            playButton.addEventListener('click', playVideo);
+        }
     });
 }
 
@@ -61,24 +87,28 @@ function initVideoOptimizer() {
     
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
+            const video = entry.target;
+            const isVSL = video.src.includes('VSL-Reduphine');
+
             if (entry.isIntersecting) {
-                entry.target.play().catch(() => {
-                    // Autoplay might be blocked, silent fail is fine
-                });
+                // Only autoplay if it's not the VSL (to avoid sound issues) 
+                // or if it's already playing.
+                // Actually, let's just avoid auto-pausing the VSL once it started.
+                if (!isVSL) {
+                    video.play().catch(() => {});
+                }
             } else {
-                entry.target.pause();
+                // Pause non-VSL videos when out of view
+                if (!isVSL) {
+                    video.pause();
+                }
             }
         });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.2 });
 
     videos.forEach(video => observer.observe(video));
 }
 
-/**
- * Utility to easily update checkout links if needed
- */
 function updateCheckoutLinks() {
-    // This is a placeholder for the user to easily inject their own affiliate IDs
-    // Example usage: const affiliateId = 'MY_ID';
     console.log('Premium Main JS Loaded Successfully');
 }
