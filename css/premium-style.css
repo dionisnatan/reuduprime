@@ -131,6 +131,11 @@ h1, h2, h3, h4 {
     transform: translateY(0);
 }
 
+.elementor-widget-video, .elementor-video, video {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
 /* 6. Custom Video Styling */
 .e-hosted-video {
     cursor: pointer;

@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
  * Scroll Reveal Animation logic
  */
 function initScrollReveal() {
-    const revealElements = document.querySelectorAll('.elementor-section, .elementor-column, .elementor-widget');
+    const revealElements = document.querySelectorAll('.elementor-section:not(.elementor-widget-video), .elementor-column:not(.elementor-widget-video), .elementor-widget:not(.elementor-widget-video)');
     
     const revealOnScroll = () => {
         const windowHeight = window.innerHeight;
