@@ -1,0 +1,153 @@
+/* 
+   Premium Design System for Reduphine Caps
+   Aesthetics: Vibrant, Modern, Trustworthy
+*/
+
+:root {
+    /* Color Palette - Modern HSL */
+    --primary: hsl(280, 50%, 45%); /* Purple from the brand */
+    --primary-light: hsl(280, 60%, 65%);
+    --accent: hsl(55, 100%, 50%); /* Yellow/Gold from the brand */
+    --accent-glow: hsla(55, 100%, 50%, 0.3);
+    --bg-dark: hsl(280, 40%, 10%);
+    --text-white: #ffffff;
+    --text-muted: hsla(0, 0%, 100%, 0.7);
+    
+    /* Glassmorphism */
+    --glass-bg: hsla(0, 0%, 100%, 0.05);
+    --glass-border: hsla(0, 0%, 100%, 0.1);
+    --glass-blur: blur(12px);
+    
+    /* Animations */
+    --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Typography Overrides */
+body {
+    font-family: 'Inter', 'Poppins', sans-serif !important;
+    background-color: var(--bg-dark) !important;
+    color: var(--text-white) !important;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+}
+
+/* Premium Enhancements */
+
+/* 1. Header & Hero */
+.elementor-section.elementor-top-section[data-id="e09e7af"] {
+    background: linear-gradient(135deg, hsl(280, 40%, 15%) 0%, hsl(280, 40%, 8%) 100%) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.elementor-section.elementor-top-section[data-id="e09e7af"]::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, hsla(280, 50%, 45%, 0.1) 0%, transparent 70%);
+    animation: pulse-bg 15s infinite alternate;
+}
+
+@keyframes pulse-bg {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(5%, 5%); }
+}
+
+/* 2. Glassmorphism Cards */
+.elementor-widget-image-box, .elementor-widget-icon-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    padding: 20px;
+    border-radius: 20px;
+    transition: var(--transition);
+}
+
+.elementor-widget-image-box:hover, .elementor-widget-icon-box:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--primary-light);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* 3. High-End Buttons */
+.elementor-button {
+    background: linear-gradient(90deg, #894CAE 0%, #a45ad1 100%) !important;
+    border-radius: 50px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    box-shadow: 0 10px 20px rgba(137, 76, 174, 0.3) !important;
+    transition: var(--transition) !important;
+    border: none !important;
+}
+
+.elementor-button:hover {
+    transform: scale(1.05) !important;
+    box-shadow: 0 15px 30px rgba(137, 76, 174, 0.5) !important;
+    filter: brightness(1.1);
+}
+
+.elementor-button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.elementor-button:hover::after {
+    left: 100%;
+}
+
+/* 4. Pricing Kits - Premium Glow */
+.elementor-column.elementor-inner-column {
+    transition: var(--transition);
+}
+
+.elementor-column.elementor-inner-column:hover {
+    z-index: 10;
+}
+
+/* 5. Scroll Animations Classes */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 6. Custom Video Styling */
+.e-hosted-video video {
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--glass-border);
+}
+
+/* 7. Footer Refinement */
+.elementor-section[data-id="56360df"] {
+    background: #0a0a0a !important;
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+    .elementor-heading-title {
+        font-size: 1.8rem !important;
+    }
+}
